@@ -1,8 +1,8 @@
 CREATE TABLE contratos (
 	id character(26) NOT NULL,
     cliente_id character(26) NOT NULL,
-    data_inicio timestamp(0) without time zone NOT NULL
-    data_termino timestamp(0) without time zone
+    data_inicio timestamp(0) without time zone NOT NULL,
+    data_termino timestamp(0) without time zone,
     situacao smallint NOT NULL
 );
 

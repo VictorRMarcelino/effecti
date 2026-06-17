@@ -15,7 +15,7 @@ class ServicoDestroyAction implements ActionInterface{
     }
 
     /**
-     * Deleta um Servico
+     * Deleta um Serviço
      * @return void
      */
     private function deleteServico() {
