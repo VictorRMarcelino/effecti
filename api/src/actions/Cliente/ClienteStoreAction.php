@@ -1,33 +1,37 @@
 <?php
 
-namespace src\actions\Cliente;
+namespace src\actions\cliente;
 
 use database\Connection;
 use Exception;
 use http\Requisicao;
 use src\enum\cliente\ClienteSituacaoEnum;
 use src\interfaces\ActionInterface;
+use src\model\Cliente;
 use Ulid\Ulid;
 
 class ClienteStoreAction implements ActionInterface{
 
     /** @inheritDoc */
     public function handle() {
-        $this->insereUsuario();
+        $this->insereCliente();
     }
 
     /**
-     * Insere o novo usuário
+     * Insere o novo cliente
      * @return void
      */
-    private function insereUsuario() {
-        $id = $this->geraIdNovoUsuario();
+    private function insereCliente() {
+        $cpfcnpj = Requisicao::getInstance()->getDado('cpf_cnpj', '');
+        $this->validaCpfCnpjCadastrado($cpfcnpj);
         $nome = Requisicao::getInstance()->getDado('nome', '');
         $email = Requisicao::getInstance()->getDado('email', '');
-        $cpfcnpj = Requisicao::getInstance()->getDado('cpf_cnpj', '');
-        $query = sprintf('INSERT INTO clientes VALUES (?, ?, ?, ?, ?)');
-        $statement = Connection::getInstance()->prepare($query);
-        $statement->execute([$id, $nome, $email, $cpfcnpj, ClienteSituacaoEnum::SITUACAO_ATIVO->value]);
+        $id = $this->geraIdNovoCliente();
+        Cliente::create(['id' => $id, 
+                        'nome' => $nome, 
+                        'email' => $email, 
+                        'cpf_cnpj' => $cpfcnpj, 
+                        'situacao' => ClienteSituacaoEnum::SITUACAO_ATIVO->value]);
     }
 
     /**
@@ -39,7 +43,7 @@ class ClienteStoreAction implements ActionInterface{
     private function validaCpfCnpjCadastrado(string $cpfcnpj) {
         $query = 'SELECT count(1) FROM clientes WHERE cpf_cnpj = ?';
         $statement = Connection::getInstance()->prepare($query);
-        $statement->execute($cpfcnpj);
+        $statement->execute([$cpfcnpj]);
         
         if ($statement->fetchColumn() == 1) {
             throw new Exception('CPF/CNPJ já está cadastrado no sistema.', 400);   
@@ -47,10 +51,10 @@ class ClienteStoreAction implements ActionInterface{
     }
 
     /**
-     * Gera um ID para o novo usuário
+     * Gera um ID para o novo cliente
      * @return string
      */
-    private function geraIdNovoUsuario() {
+    private function geraIdNovoCliente() {
         return (string) Ulid::generate();
     }
 }

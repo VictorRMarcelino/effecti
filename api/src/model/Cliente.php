@@ -9,7 +9,9 @@ namespace src\model;
  * @author Victor Ramos <httpsvictorramos@gmail.com>
  * @since 16/06/2026
  */
-class Cliente {
+class Cliente extends Model {
+
+    protected string $table = 'clientes';
 
     private $id;
     private $nome;

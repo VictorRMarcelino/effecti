@@ -1,0 +1,118 @@
+<?php
+
+namespace src\model;
+
+use database\Connection;
+use PDO;
+
+/**
+ * Model
+ * @package src
+ * @subpackage model
+ * @author Victor Ramos <httpsvictorramos@gmail.com>
+ * @since 16/06/2026
+ */
+abstract class Model {
+
+    protected string $table = '';
+
+    protected string $key = 'id';
+
+    /** @inheritDoc*/
+    public static function __callStatic($method, $args) {
+        $model = new static();
+
+        switch ($method) {
+            case 'create':
+                $method = 'store';
+                break;
+        }
+
+        if (method_exists($model, $method)) {
+            call_user_func_array([$model, $method], $args);
+        }
+    }
+
+    /**
+     * Recarrega as informações do modelo com os dados salvos no banco
+     * @return bool
+     */
+    public function refresh(): bool {
+        $methodKey = 'get' . ucfirst($this->key);
+        $key = $this->$methodKey();
+        $query = sprintf('SELECT * FROM %s WHERE %s = ?', $this->table, $this->key);
+        $statement = Connection::getInstance()->prepare($query);
+        $statement->execute([$key]);
+
+        if ($statement->fetchColumn() == 0) {
+            return false;
+        }
+
+        $statement->setFetchMode(PDO::FETCH_INTO, $this);
+        $statement->fetch();
+        return true;
+    }
+
+    /**
+     * Insere um registro no banco
+     * @param array $values
+     * @return void
+     */
+    public function store(array $values) {
+        $columns = implode(', ', array_keys($values));
+        $valuesPrepared = implode(', ', array_fill(0, count($values), '?'));
+        $valuesExecute = array_values($values);
+        $query = sprintf('INSERT INTO %s (%s) VALUES (%s)', $this->table, $columns, $valuesPrepared);
+        $statement = Connection::getInstance()->prepare($query);
+        $statement->execute($valuesExecute);
+    }
+
+    /**
+     * Realiza uma alteração do registro no banco
+     * @param array $alteracao
+     * @return void
+     */
+    public function update(array $alteracao) {
+        $query = 'UPDATE ' . $this->table;
+        $valores = [];
+        $alteracoes = '';
+
+        foreach ($alteracao as $coluna => $valor) {
+            if ($coluna == $this->key) {
+                continue;
+            }
+
+            if ($alteracoes == '') {
+                $alteracoes = "SET $coluna = ?";
+            } else {
+                $alteracoes .= ", $coluna = ?";
+            }
+
+            $valores[] = $valor;
+        }
+
+        $query .= ' '. $alteracoes;
+        $methodKey = 'get' . ucfirst($this->key);
+        $key = $this->$methodKey();
+
+        if (is_string($key)) {
+            $key = "'$key'";
+        }
+
+        $query .= ' WHERE ' . $this->key . ' = ' . $key;
+        $statement = Connection::getInstance()->prepare($query);
+        $statement->execute($valores);
+    }
+
+    /**
+     * Deleta um registro do banco de dados
+     * @return void
+     */
+    public function destroy() {
+        $methodKey = 'get' . ucfirst($this->key);
+        $key = $this->$methodKey();
+        $query = sprintf('DELETE FROM %s WHERE %s = ?', $this->table, $this->key);
+        $statement = Connection::getInstance()->prepare($query);
+        $statement->execute([$key]);
+    }
+}

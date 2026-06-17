@@ -1,7 +1,13 @@
+CREATE SEQUENCE sequence_logs
+START WITH 1
+MAXVALUE 9223372036854775807
+INCREMENT BY 1
+CACHE 1;
+
 CREATE TABLE logs (
-	id SERIAL NOT NULL,
-	nome VARCHAR(255) NOT NULL,
-    valor_base_mensal NUMERIC (8,2) NOT NULL,
+	id BIGINT DEFAULT nextval('sequence_logs') NOT NULL,
+	code SMALLINT NOT NULL,
+    mensagem varchar(255) NOT NULL
 );
 
 ALTER TABLE logs ADD CONSTRAINT PK_logs PRIMARY KEY (id);

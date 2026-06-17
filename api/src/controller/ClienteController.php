@@ -2,7 +2,9 @@
 
 namespace src\controller;
 
-use src\actions\Cliente\ClienteStoreAction;
+use src\actions\cliente\ClienteDestroyAction;
+use src\actions\cliente\ClienteStoreAction;
+use src\actions\cliente\ClienteUpdateAction;
 
 /**
  * Cliente Controller
@@ -14,14 +16,26 @@ use src\actions\Cliente\ClienteStoreAction;
 class ClienteController {
 
     /**
-     * Rota para incluir um novo usuário
+     * Rota para incluir um novo cliente
      * @return void
      */
     public function store() {
         (new ClienteStoreAction())->handle();
     }
 
-    public function update() {}
+    /**
+     * Rota para atualizar um cliente
+     * @return void
+     */
+    public function update() {
+        (new ClienteUpdateAction())->handle();
+    }
 
-    public function destroy() {}
+    /**
+     * Rota para excluir um cliente
+     * @return void
+     */
+    public function destroy() {
+        (new ClienteDestroyAction())->handle();
+    }
 }

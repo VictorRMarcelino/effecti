@@ -1,16 +1,34 @@
 <?php
 
-function errorHandler(int $errno, string $errstr, string $errfile, int $errline) {
-    echo json_encode(['message' => $errstr]);
-    http_response_code(500);
-}
+use http\Requisicao;
+use src\model\Log;
 
-set_error_handler('errorHandler');
+function errorHandler(int $errno, string $errstr) {
+    $code = $errno;
+
+    if ($code < 100 || $code > 600) {
+        $code = 500;
+    }
+
+    Requisicao::getInstance()->setCode($code);
+    Requisicao::getInstance()->setMessage($errstr);
+    Requisicao::getInstance()->response();
+    Log::create(['code' => $code, 'mensagem' => $errstr]);
+}
 
 function handleException(Throwable $ex) {
     $code = $ex->getCode();
-    echo json_encode(['code' => $code, 'message' => $ex->getMessage()]);
-    http_response_code(500);
+    $message = $ex->getMessage();
+
+    if ($code < 100 || $code > 600) {
+        $code = 500;
+    }
+
+    Requisicao::getInstance()->setCode($code);
+    Requisicao::getInstance()->setMessage($message);
+    Requisicao::getInstance()->response();
+    Log::create(['code' => $code, 'mensagem' => $message]);
 }
 
+set_error_handler('errorHandler');
 set_exception_handler('handleException');

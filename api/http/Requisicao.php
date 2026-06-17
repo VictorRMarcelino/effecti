@@ -5,6 +5,8 @@ namespace http;
 class Requisicao {
 
     private $dados;
+    private $code;
+    private $message;
 
     /** @inheritDoc */
     public function __construct() {
@@ -35,11 +37,54 @@ class Requisicao {
      * @param string $dado
      * @param mixed $default
      */
-    public function getDado(string $dado = '', mixed $default = bool) {
+    public function getDado(string $dado = '', mixed $default = false) {
         if ($dado == '') {
             return $this->dados;
         }
 
         return isset($this->dados[$dado]) ? $this->dados[$dado] : $default; 
+    }
+
+    /**
+     * Envia a resposta da requisição
+     * @return void
+     */
+    public function response() {
+        $code = $this->getCode();
+        $message = $this->getMessage();
+        echo json_encode(['code' => $code, 'message' => $message]);
+        http_response_code($code);
+    }
+
+    /**
+     * Get the value of code
+     * @return int
+     */ 
+    public function getCode(): string {
+        return $this->code;
+    }
+
+    /**
+     * Set the value of code
+     *
+     */ 
+    public function setCode(int $code) {
+        $this->code = $code;
+    }
+
+    /**
+     * Get the value of message
+     * @return string
+     */ 
+    public function getMessage(): string {
+        return $this->message;
+    }
+
+    /**
+     * Set the value of message
+     * @param string $message
+     */ 
+    public function setMessage(string $message) {
+        $this->message = $message;
     }
 }
