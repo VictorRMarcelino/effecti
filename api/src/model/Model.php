@@ -4,6 +4,7 @@ namespace src\model;
 
 use PDO;
 use src\core\Connection;
+use src\exception\PrimaryKeyNaoInformadaException;
 
 /**
  * Model
@@ -40,6 +41,11 @@ abstract class Model {
     public function refresh(): bool {
         $methodKey = 'get' . ucfirst($this->key);
         $key = $this->$methodKey();
+
+        if ($key == '') {
+            throw new PrimaryKeyNaoInformadaException();
+        }
+
         $query = sprintf('SELECT * FROM %s WHERE %s = ?', $this->table, $this->key);
         $statement = Connection::getInstance()->prepare($query);
         $statement->execute([$key]);
