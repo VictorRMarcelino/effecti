@@ -4,6 +4,7 @@ namespace src\actions\cliente;
 
 use Exception;
 use src\core\Requisicao;
+use src\exception\RegistroNaoEncontradoException;
 use src\interfaces\ActionInterface;
 use src\model\Cliente;
 
@@ -24,7 +25,7 @@ class ClienteDestroyAction implements ActionInterface{
         $cliente->setId($id);
         
         if (!$cliente->refresh()) {
-            throw new Exception('Usuário não encontrado!', 400);
+            throw new RegistroNaoEncontradoException('Cliente');
         }
 
         $cliente->destroy();
