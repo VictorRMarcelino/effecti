@@ -1,0 +1,7 @@
+CREATE TABLE logs (
+	id SERIAL NOT NULL,
+	nome VARCHAR(255) NOT NULL,
+    valor_base_mensal NUMERIC (8,2) NOT NULL,
+);
+
+ALTER TABLE logs ADD CONSTRAINT PK_logs PRIMARY KEY (id);

@@ -1,6 +1,10 @@
 <?php
 
+use routes\Router;
+
 require_once('../vendor/autoload.php');
+require_once '../config/exception.php';
+require_once '../config/routes.php';
 
 header("Access-Control-Allow-Origin: http://localhost:5173");
 header("Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE");
@@ -12,5 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
     exit;
 }
 
-$dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__));
+$dotenv = Dotenv\Dotenv::createImmutable(dirname(dirname(__DIR__)));
 $dotenv->load();
+
+Router::getInstance()->run();
