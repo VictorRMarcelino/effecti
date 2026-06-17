@@ -22,7 +22,7 @@ class ClienteStoreAction implements ActionInterface{
      * @return void
      */
     private function insereCliente() {
-        $cpfcnpj = Requisicao::getInstance()->getDado('cpf_cnpj', '');
+        $cpfcnpj = preg_replace('/[^0-9]/', '', Requisicao::getInstance()->getDado('cpf_cnpj', ''));
         $this->validaCpfCnpjCadastrado($cpfcnpj);
         $nome = Requisicao::getInstance()->getDado('nome', '');
         $email = Requisicao::getInstance()->getDado('email', '');
