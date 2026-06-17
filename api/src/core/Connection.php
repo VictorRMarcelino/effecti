@@ -1,6 +1,6 @@
 <?php
 
-namespace database;
+namespace src\core;
 
 use PDO;
 use PDOException;

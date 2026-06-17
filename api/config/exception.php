@@ -1,6 +1,6 @@
 <?php
 
-use http\Requisicao;
+use src\core\Requisicao;
 use src\model\Log;
 
 function errorHandler(int $errno, string $errstr) {

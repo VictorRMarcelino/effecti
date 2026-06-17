@@ -2,8 +2,8 @@
 
 namespace src\model;
 
-use database\Connection;
 use PDO;
+use src\core\Connection;
 
 /**
  * Model

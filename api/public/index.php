@@ -1,6 +1,6 @@
 <?php
 
-use routes\Router;
+use src\core\Router;
 
 require_once('../vendor/autoload.php');
 require_once '../config/exception.php';

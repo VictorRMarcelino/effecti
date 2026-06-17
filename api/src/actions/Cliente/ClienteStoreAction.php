@@ -2,9 +2,9 @@
 
 namespace src\actions\cliente;
 
-use database\Connection;
 use Exception;
-use http\Requisicao;
+use src\core\Connection;
+use src\core\Requisicao;
 use src\enum\cliente\ClienteSituacaoEnum;
 use src\interfaces\ActionInterface;
 use src\model\Cliente;

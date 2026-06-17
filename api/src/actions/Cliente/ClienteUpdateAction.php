@@ -3,7 +3,7 @@
 namespace src\actions\cliente;
 
 use Exception;
-use http\Requisicao;
+use src\core\Requisicao;
 use src\interfaces\ActionInterface;
 use src\model\Cliente;
 

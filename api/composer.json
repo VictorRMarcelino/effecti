@@ -3,10 +3,7 @@
     "description": "Desafio técnico com um cenário simplificado de ERP, com foco em contratos e serviços",
     "autoload": {
         "psr-4": {
-            "src\\": "src/",
-            "database\\": "database/",
-            "routes\\": "routes/",
-            "http\\": "http/"
+            "src\\": "src/"
         }
     },
     "authors": [
