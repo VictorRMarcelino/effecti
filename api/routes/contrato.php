@@ -1,7 +1,7 @@
 <?php
 
-use routes\Router;
 use src\controller\ContratoController;
+use src\core\Router;
 
 $router = Router::getInstance();
 $router->get('/contrato/', ContratoController::class . '@index');

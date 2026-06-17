@@ -1,7 +1,7 @@
 <?php
 
-use routes\Router;
 use src\controller\ClienteController;
+use src\core\Router;
 
 $router = Router::getInstance();
 $router->get('/cliente/', ClienteController::class . '@index');
