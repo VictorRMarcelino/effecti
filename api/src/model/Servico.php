@@ -9,7 +9,9 @@ namespace src\model;
  * @author Victor Ramos <httpsvictorramos@gmail.com>
  * @since 16/06/2026
  */
-class Servico {
+class Servico extends Model {
+
+    protected string $table = 'servicos';
 
     private $id;
     private $nome;
@@ -18,60 +20,47 @@ class Servico {
     /**
      * Get the value of id
      */ 
-    public function getId()
-    {
+    public function getId() {
         return $this->id;
     }
 
     /**
      * Set the value of id
-     *
-     * @return  self
+     * @param int
      */ 
-    public function setId($id)
-    {
+    public function setId($id){
         $this->id = $id;
-
-        return $this;
     }
 
     /**
      * Get the value of nome
+     * @return string
      */ 
-    public function getNome()
-    {
+    public function getNome() {
         return $this->nome;
     }
 
     /**
      * Set the value of nome
-     *
-     * @return  self
+     * @param string $nome
      */ 
-    public function setNome($nome)
-    {
+    public function setNome($nome) {
         $this->nome = $nome;
-
-        return $this;
     }
 
     /**
      * Get the value of valor_base_mensal
+     * @return float
      */ 
-    public function getValor_base_mensal()
-    {
+    public function getValor_base_mensal() {
         return $this->valor_base_mensal;
     }
 
     /**
      * Set the value of valor_base_mensal
-     *
-     * @return  self
+     * @param float
      */ 
-    public function setValor_base_mensal($valor_base_mensal)
-    {
+    public function setValor_base_mensal($valor_base_mensal) {
         $this->valor_base_mensal = $valor_base_mensal;
-
-        return $this;
     }
 }

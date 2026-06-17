@@ -1,7 +1,7 @@
 <?php
 
-use routes\Router;
 use src\controller\ServicoController;
+use src\core\Router;
 
 $router = Router::getInstance();
 $router->get('/servico/', ServicoController::class . '@index');

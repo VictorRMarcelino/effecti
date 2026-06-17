@@ -2,6 +2,10 @@
 
 namespace src\controller;
 
+use src\actions\Servico\ServicoDestroyAction;
+use src\actions\Servico\ServicoStoreAction;
+use src\actions\Servico\ServicoUpdateAction;
+
 /**
  * Servico Controller
  * @package src
@@ -11,9 +15,27 @@ namespace src\controller;
  */
 class ServicoController {
 
-    public function store() {}
+    /**
+     * Rota para incluir um novo Serviço
+     * @return void
+     */
+    public function store() {
+        (new ServicoStoreAction())->handle();
+    }
 
-    public function update() {}
+    /**
+     * Rota para atualizar um Serviço
+     * @return void
+     */
+    public function update() {
+        (new ServicoUpdateAction())->handle();
+    }
 
-    public function destroy() {}
+    /**
+     * Rota para excluir um Serviço
+     * @return void
+     */
+    public function destroy() {
+        (new ServicoDestroyAction())->handle();
+    }
 }
