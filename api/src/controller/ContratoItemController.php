@@ -2,8 +2,12 @@
 
 namespace src\controller;
 
+use src\actions\ContratoItem\ContratoItemDestroyAction;
+use src\actions\ContratoItem\ContratoItemStoreAction;
+use src\actions\ContratoItem\ContratoItemUpdateAction;
+
 /**
- * Contrato Item Controller
+ * ContratoItem Controller
  * @package src
  * @subpackage controller
  * @author Victor Ramos <httpsvictorramos@gmail.com>
@@ -11,9 +15,27 @@ namespace src\controller;
  */
 class ContratoItemController {
 
-    public function store() {}
+    /**
+     * Rota para incluir um novo ContratoItem
+     * @return void
+     */
+    public function store() {
+        (new ContratoItemStoreAction())->handle();
+    }
 
-    public function update() {}
+    /**
+     * Rota para atualizar um ContratoItem
+     * @return void
+     */
+    public function update() {
+        (new ContratoItemUpdateAction())->handle();
+    }
 
-    public function destroy() {}
+    /**
+     * Rota para excluir um ContratoItem
+     * @return void
+     */
+    public function destroy() {
+        (new ContratoItemDestroyAction())->handle();
+    }
 }
