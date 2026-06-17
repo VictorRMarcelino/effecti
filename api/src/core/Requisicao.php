@@ -60,15 +60,16 @@ class Requisicao {
      * Get the value of code
      * @return int
      */ 
-    public function getCode(): string {
+    public function getCode() {
         return $this->code;
     }
 
     /**
      * Set the value of code
+     * @param int
      *
      */ 
-    public function setCode(int $code) {
+    public function setCode($code) {
         $this->code = $code;
     }
 
