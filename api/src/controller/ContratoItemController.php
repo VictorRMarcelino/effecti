@@ -5,6 +5,9 @@ namespace src\controller;
 use src\actions\ContratoItem\ContratoItemDestroyAction;
 use src\actions\ContratoItem\ContratoItemStoreAction;
 use src\actions\ContratoItem\ContratoItemUpdateAction;
+use src\core\Requisicao;
+use src\exception\RegistroNaoEncontradoException;
+use src\model\ContratoItem;
 
 /**
  * ContratoItem Controller
@@ -21,6 +24,22 @@ class ContratoItemController {
      */
     public function store() {
         (new ContratoItemStoreAction())->handle();
+    }
+
+    /**
+     * Retorna para retornar os dados específicos de um cliente
+     * @throws RegistroNaoEncontradoException
+     */
+    public function show() {
+        $id = Requisicao::getInstance()->getDado('id', '');
+        $contratoItem = new ContratoItem();
+        $contratoItem->setId($id);
+        
+        if (!$contratoItem->refresh()) {
+            throw new RegistroNaoEncontradoException('Item de Contrato');
+        }
+
+        echo json_encode($contratoItem);
     }
 
     /**

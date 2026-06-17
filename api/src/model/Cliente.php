@@ -2,6 +2,9 @@
 
 namespace src\model;
 
+use JsonSerializable;
+use Override;
+
 /**
  * Cliente
  * @package src
@@ -9,7 +12,7 @@ namespace src\model;
  * @author Victor Ramos <httpsvictorramos@gmail.com>
  * @since 16/06/2026
  */
-class Cliente extends Model {
+class Cliente extends Model implements JsonSerializable{
 
     protected string $table = 'clientes';
 
@@ -97,5 +100,16 @@ class Cliente extends Model {
      */ 
     public function setSituacao($situacao){
         $this->situacao = $situacao;
+    }
+
+    #[Override]
+    public function jsonSerialize(): mixed
+    {
+        return [
+            'id' => $this->id,
+            'nome' => $this->nome,
+            'E-Mail' => $this->email,
+            'CPF/CNPJ' => $this->cpf_cnpj,
+        ];
     }
 }

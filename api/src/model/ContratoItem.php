@@ -2,6 +2,8 @@
 
 namespace src\model;
 
+use JsonSerializable;
+
 /**
  * Contrato Item
  * @package src
@@ -9,11 +11,12 @@ namespace src\model;
  * @author Victor Ramos <httpsvictorramos@gmail.com>
  * @since 16/06/2026
  */
-class ContratoItem extends Model {
+class ContratoItem extends Model implements JsonSerializable {
 
     protected string $table = 'contrato_itens';
 
     private $id;
+    private $contrato_id;
     private $servico_id;
     private $quantidade;
     private $valor_unitario;
@@ -37,10 +40,26 @@ class ContratoItem extends Model {
     }
 
     /**
+     * Get the value of contrato_id
+     * @return int
+     */ 
+    public function getContratoId() {
+        return $this->contrato_id;
+    }
+
+    /**
+     * Set the value of contrato_id
+     * @param int $contrato_id
+     */ 
+    public function setContratoId($contrato_id) {
+        $this->contrato_id = $contrato_id;
+    }
+
+    /**
      * Get the value of servico_id
      * @return string
      */ 
-    public function getServico() {
+    public function getServicoId() {
         return $this->servico_id;
     }
 
@@ -48,7 +67,7 @@ class ContratoItem extends Model {
      * Set the value of servico_id
      * @param string $servico_id
      */ 
-    public function setServico($servico_id) {
+    public function setServicoId($servico_id) {
         $this->servico_id = $servico_id;
     }
 
@@ -128,5 +147,19 @@ class ContratoItem extends Model {
         }
 
         return $valor;
+    }
+
+    /** @inheritDoc */
+    public function jsonSerialize(): mixed
+    {
+        return [
+            'id' => $this->id,
+            'Contrato' => $this->contrato_id,
+            'Serviço' => $this->servico_id,
+            'Quantidade' => $this->quantidade,
+            'Valor Unitário' => $this->valor_unitario,
+            'Quantidade de Itens para Conceder Descontos' => $this->qtd_itens_desconto,
+            'Percentual de Desconto' => $this->percentual_desconto,
+        ];
     }
 }

@@ -5,6 +5,9 @@ namespace src\controller;
 use src\actions\Servico\ServicoDestroyAction;
 use src\actions\Servico\ServicoStoreAction;
 use src\actions\Servico\ServicoUpdateAction;
+use src\core\Requisicao;
+use src\exception\RegistroNaoEncontradoException;
+use src\model\Servico;
 
 /**
  * Servico Controller
@@ -21,6 +24,22 @@ class ServicoController {
      */
     public function store() {
         (new ServicoStoreAction())->handle();
+    }
+
+    /**
+     * Retorna para retornar os dados específicos de um cliente
+     * @throws RegistroNaoEncontradoException
+     */
+    public function show() {
+        $id = Requisicao::getInstance()->getDado('id', '');
+        $servico = new Servico();
+        $servico->setId($id);
+        
+        if (!$servico->refresh()) {
+            throw new RegistroNaoEncontradoException('Serviço');
+        }
+
+        echo json_encode($servico);
     }
 
     /**

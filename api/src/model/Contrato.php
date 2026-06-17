@@ -2,6 +2,8 @@
 
 namespace src\model;
 
+use JsonSerializable;
+
 /**
  * Contrato
  * @package src
@@ -9,7 +11,7 @@ namespace src\model;
  * @author Victor Ramos <httpsvictorramos@gmail.com>
  * @since 16/06/2026
  */
-class Contrato extends Model {
+class Contrato extends Model implements JsonSerializable{
 
     protected string $table = 'contratos';
 
@@ -39,7 +41,7 @@ class Contrato extends Model {
      * Get the value of cliente_id
      * @return int
      */ 
-    public function getCliente_id() {
+    public function getClienteId() {
         return $this->cliente_id;
     }
 
@@ -47,7 +49,7 @@ class Contrato extends Model {
      * Set the value of cliente_id
      * @param int $cliente_id
      */ 
-    public function setCliente_id($cliente_id) {
+    public function setClienteId($cliente_id) {
         $this->cliente_id = $cliente_id;
     }
 
@@ -55,7 +57,7 @@ class Contrato extends Model {
      * Get the value of data_inicio
      * @return string
      */ 
-    public function getData_inicio() {
+    public function getDataInicio() {
         return $this->data_inicio;
     }
 
@@ -63,7 +65,7 @@ class Contrato extends Model {
      * Set the value of data_inicio
      * @param string $data_inicio
      */ 
-    public function setData_inicio($data_inicio) {
+    public function setDataInicio($data_inicio) {
         $this->data_inicio = $data_inicio;
     }
 
@@ -71,7 +73,7 @@ class Contrato extends Model {
      * Get the value of data_termino
      * @return string
      */ 
-    public function getData_termino() {
+    public function getDataTermino() {
         return $this->data_termino;
     }
 
@@ -79,7 +81,7 @@ class Contrato extends Model {
      * Set the value of data_termino
      * @param string $data_termino
      */ 
-    public function setData_termino($data_termino) {
+    public function setDataTermino($data_termino) {
         $this->data_termino = $data_termino;
     }
 
@@ -97,5 +99,17 @@ class Contrato extends Model {
      */ 
     public function setSituacao($situacao) {
         $this->situacao = $situacao;
+    }
+
+    /** @inheritDoc */
+    public function jsonSerialize(): mixed
+    {
+        return [
+            'id' => $this->id,
+            'Cliente' => $this->cliente_id,
+            'Data de Início' => $this->data_inicio,
+            'Data de Término' => $this->data_termino,
+            'Situação' => $this->situacao,
+        ];
     }
 }

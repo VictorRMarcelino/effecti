@@ -34,6 +34,20 @@ abstract class Model {
         }
     }
 
+    /** @inheritDoc*/
+    public function __set($propriedade, $valor) {
+        $partesNomePropriedade = explode('_', $propriedade);
+        $metodoPropriedade = implode('', array_map(function($nomePropriedade) {
+            return ucfirst($nomePropriedade);
+        }, $partesNomePropriedade));
+
+        $method = 'set' . ucfirst($metodoPropriedade);
+
+        if (property_exists($this, $propriedade) && method_exists($this, $method)) {
+            call_user_func_array([$this, $method], [$valor]);
+        }
+    }
+
     /**
      * Recarrega as informações do modelo com os dados salvos no banco
      * @return bool
@@ -49,13 +63,12 @@ abstract class Model {
         $query = sprintf('SELECT * FROM %s WHERE %s = ?', $this->table, $this->key);
         $statement = Connection::getInstance()->prepare($query);
         $statement->execute([$key]);
-
-        if ($statement->fetchColumn() == 0) {
+        $statement->setFetchMode(PDO::FETCH_INTO, $this);
+        
+        if (!$statement->fetch()) {
             return false;
         }
 
-        $statement->setFetchMode(PDO::FETCH_INTO, $this);
-        $statement->fetch();
         return true;
     }
 

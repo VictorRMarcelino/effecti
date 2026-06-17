@@ -5,6 +5,9 @@ namespace src\controller;
 use src\actions\cliente\ClienteDestroyAction;
 use src\actions\cliente\ClienteStoreAction;
 use src\actions\cliente\ClienteUpdateAction;
+use src\core\Requisicao;
+use src\exception\RegistroNaoEncontradoException;
+use src\model\Cliente;
 
 /**
  * Cliente Controller
@@ -21,6 +24,22 @@ class ClienteController {
      */
     public function store() {
         (new ClienteStoreAction())->handle();
+    }
+
+    /**
+     * Retorna para retornar os dados específicos de um cliente
+     * @throws RegistroNaoEncontradoException
+     */
+    public function show() {
+        $id = Requisicao::getInstance()->getDado('id', '');
+        $cliente = new Cliente();
+        $cliente->setId($id);
+        
+        if (!$cliente->refresh()) {
+            throw new RegistroNaoEncontradoException('Cliente');
+        }
+
+        echo json_encode($cliente);
     }
 
     /**

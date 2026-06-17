@@ -5,6 +5,9 @@ namespace src\controller;
 use src\actions\Contrato\ContratoDestroyAction;
 use src\actions\Contrato\ContratoStoreAction;
 use src\actions\Contrato\ContratoUpdateAction;
+use src\core\Requisicao;
+use src\exception\RegistroNaoEncontradoException;
+use src\model\Contrato;
 
 /**
  * Contrato Controller
@@ -21,6 +24,22 @@ class ContratoController {
      */
     public function store() {
         (new ContratoStoreAction())->handle();
+    }
+
+    /**
+     * Retorna para retornar os dados específicos de um cliente
+     * @throws RegistroNaoEncontradoException
+     */
+    public function show() {
+        $id = Requisicao::getInstance()->getDado('id', '');
+        $contrato = new Contrato();
+        $contrato->setId($id);
+        
+        if (!$contrato->refresh()) {
+            throw new RegistroNaoEncontradoException('Contrato');
+        }
+
+        echo json_encode($contrato);
     }
 
     /**

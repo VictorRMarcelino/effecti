@@ -2,6 +2,8 @@
 
 namespace src\model;
 
+use JsonSerializable;
+
 /**
  * Servico
  * @package src
@@ -9,7 +11,7 @@ namespace src\model;
  * @author Victor Ramos <httpsvictorramos@gmail.com>
  * @since 16/06/2026
  */
-class Servico extends Model {
+class Servico extends Model implements JsonSerializable {
 
     protected string $table = 'servicos';
 
@@ -52,7 +54,7 @@ class Servico extends Model {
      * Get the value of valor_base_mensal
      * @return float
      */ 
-    public function getValor_base_mensal() {
+    public function getValorBaseMensal() {
         return $this->valor_base_mensal;
     }
 
@@ -60,7 +62,17 @@ class Servico extends Model {
      * Set the value of valor_base_mensal
      * @param float
      */ 
-    public function setValor_base_mensal($valor_base_mensal) {
+    public function setValorBaseMensal($valor_base_mensal) {
         $this->valor_base_mensal = $valor_base_mensal;
+    }
+
+    /** @inheritDoc */
+    public function jsonSerialize(): mixed
+    {
+        return [
+            'id' => $this->id,
+            'nome' => $this->nome,
+            'Valor Base Mensal' => $this->valor_base_mensal
+        ];
     }
 }

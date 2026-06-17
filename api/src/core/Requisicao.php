@@ -18,8 +18,15 @@ class Requisicao {
      * @return void
      */
     private function carregaDadosRequisicao() {
-        $jsonContudo = file_get_contents('php://input');
-        $this->dados = json_decode($jsonContudo, true);
+        $queryParams = $_GET;
+        $jsonConteudo = json_decode(file_get_contents('php://input'), true);
+
+        if (is_null($jsonConteudo)) {
+            $jsonConteudo = [];
+        }
+
+        $dados = array_merge($queryParams, $jsonConteudo);
+        $this->dados = $dados;
     }
 
     /**
