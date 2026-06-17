@@ -6,7 +6,7 @@ use src\model\Log;
 function errorHandler(int $errno, string $errstr) {
     $code = $errno;
 
-    if ($code < 100 || $code > 600) {
+    if (($code < 100 || $code > 600) || is_string($code)) {
         $code = 500;
     }
 
@@ -20,7 +20,7 @@ function handleException(Throwable $ex) {
     $code = $ex->getCode();
     $message = $ex->getMessage();
 
-    if ($code < 100 || $code > 600) {
+    if (($code < 100 || $code > 600) || is_string($code)) {
         $code = 500;
     }
 
