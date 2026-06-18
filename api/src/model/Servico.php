@@ -72,7 +72,7 @@ class Servico extends Model implements JsonSerializable {
         return [
             'id' => $this->id,
             'nome' => $this->nome,
-            'Valor Base Mensal' => $this->valor_base_mensal
+            'valor_base_mensal' => $this->valor_base_mensal
         ];
     }
 }

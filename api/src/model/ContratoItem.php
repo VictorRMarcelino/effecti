@@ -154,12 +154,12 @@ class ContratoItem extends Model implements JsonSerializable {
     {
         return [
             'id' => $this->id,
-            'Contrato' => $this->contrato_id,
-            'Serviço' => $this->servico_id,
-            'Quantidade' => $this->quantidade,
-            'Valor Unitário' => $this->valor_unitario,
-            'Quantidade de Itens para Conceder Descontos' => $this->qtd_itens_desconto,
-            'Percentual de Desconto' => $this->percentual_desconto,
+            'contrato_id' => $this->contrato_id,
+            'servico_id' => $this->servico_id,
+            'quantidade' => $this->quantidade,
+            'valor_unitario' => $this->valor_unitario,
+            'qtd_itens_desconto' => $this->qtd_itens_desconto,
+            'percentual_desconto' => $this->percentual_desconto,
         ];
     }
 }
