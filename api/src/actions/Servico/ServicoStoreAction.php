@@ -19,7 +19,7 @@ class ServicoStoreAction implements ActionInterface{
      */
     private function insereServico() {
         $nome = Requisicao::getInstance()->getDado('nome', '');
-        $valor_base_mensal = Requisicao::getInstance()->getDado('valor_base_mensal', '');
+        $valor_base_mensal = Requisicao::getInstance()->getDado('valor_base_mensal', 0);
         Servico::create(['nome' => $nome, 'valor_base_mensal' => $valor_base_mensal]);
     }
 }
