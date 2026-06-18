@@ -11,7 +11,7 @@ function errorHandler(int $errno, string $errstr) {
     }
 
     Requisicao::getInstance()->setCode($code);
-    Requisicao::getInstance()->setMessage($errstr);
+    Requisicao::getInstance()->setRetorno(['message' => $errstr]);
     Requisicao::getInstance()->response();
     Log::create(['code' => $code, 'mensagem' => $errstr]);
 }
@@ -25,7 +25,7 @@ function handleException(Throwable $ex) {
     }
 
     Requisicao::getInstance()->setCode($code);
-    Requisicao::getInstance()->setMessage($message);
+    Requisicao::getInstance()->setRetorno(['message' => $message]);
     Requisicao::getInstance()->response();
     Log::create(['code' => $code, 'mensagem' => $message]);
 }

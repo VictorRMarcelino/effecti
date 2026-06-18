@@ -6,7 +6,7 @@ class Requisicao {
 
     private $dados;
     private $code;
-    private $message;
+    private $retorno;
 
     /** @inheritDoc */
     public function __construct() {
@@ -58,8 +58,7 @@ class Requisicao {
      */
     public function response() {
         $code = $this->getCode();
-        $message = $this->getMessage();
-        echo json_encode(['code' => $code, 'message' => $message]);
+        echo json_encode(['retorno' => $this->getRetorno()]);
         http_response_code($code);
     }
 
@@ -81,18 +80,18 @@ class Requisicao {
     }
 
     /**
-     * Get the value of message
-     * @return string
+     * Get the value of retorno
+     * @return array
      */ 
-    public function getMessage(): string {
-        return $this->message;
+    public function getRetorno() {
+        return $this->retorno;
     }
 
     /**
-     * Set the value of message
-     * @param string $message
+     * Set the value of retorno
+     * @param array $retorno
      */ 
-    public function setMessage(string $message) {
-        $this->message = $message;
+    public function setRetorno(array $retorno){
+        $this->retorno = $retorno;
     }
 }

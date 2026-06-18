@@ -1,4 +1,5 @@
 import axios from "axios";
+import Message from "./Message";
 
 const api = axios.create({
     'baseURL': 'http://localhost:8000/',
@@ -16,11 +17,12 @@ api.interceptors.response.use(
   },
   (error) => {
     if (error.response) {
-      console.error(`Server Error: ${error.response.status}`, error.response.data);
+      let erro = error.response.data['retorno']['message'];
+      Message.erro(erro);
     } else if (error.request) {
-      console.error('Network Error: No response received from server');
+      Message.erro('Nenhuma resposta recebida do servidor');
     } else {
-      console.error('Application Error:', error.message);
+      Message.erro(error.message);
     }
 
     return Promise.reject(error);
