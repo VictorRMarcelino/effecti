@@ -19,6 +19,14 @@ use src\model\Contrato;
 class ContratoController {
 
     /**
+     * Retorna para retornar a lista dos Contratos
+     * @return void
+     */
+    public function index() {
+        echo json_encode(Contrato::all());
+    }
+
+    /**
      * Rota para incluir um novo Contrato
      * @return void
      */

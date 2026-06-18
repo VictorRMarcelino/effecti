@@ -19,6 +19,14 @@ use src\model\Servico;
 class ServicoController {
 
     /**
+     * Retorna para retornar a lista dos Serviços
+     * @return void
+     */
+    public function index() {
+        echo json_encode(Servico::all());
+    }
+
+    /**
      * Rota para incluir um novo Serviço
      * @return void
      */

@@ -19,6 +19,14 @@ use src\model\Cliente;
 class ClienteController {
 
     /**
+     * Retorna para retornar a lista dos clientes
+     * @return void
+     */
+    public function index() {
+        echo json_encode(Cliente::all());
+    }
+
+    /**
      * Rota para incluir um novo cliente
      * @return void
      */
@@ -27,7 +35,7 @@ class ClienteController {
     }
 
     /**
-     * Retorna para retornar os dados específicos de um cliente
+     * Rota para retornar os dados específicos de um cliente
      * @throws RegistroNaoEncontradoException
      */
     public function show() {

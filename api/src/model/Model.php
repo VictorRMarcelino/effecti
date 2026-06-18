@@ -27,10 +27,13 @@ abstract class Model {
             case 'create':
                 $method = 'store';
                 break;
+            case 'all':
+                $method = 'getAll';
+                break;
         }
 
         if (method_exists($model, $method)) {
-            call_user_func_array([$model, $method], $args);
+            return call_user_func_array([$model, $method], $args);
         }
     }
 
@@ -70,6 +73,18 @@ abstract class Model {
         }
 
         return true;
+    }
+
+    /**
+     * Retorna todos os registros de uma tabela
+     * @return array
+     */
+    public function getAll() {
+        $query = sprintf('SELECT * FROM %s', $this->table);
+        $statement = Connection::getInstance()->prepare($query);
+        $statement->setFetchMode(PDO::FETCH_CLASS, get_class($this));
+        $statement->execute(); 
+        return $statement->fetchAll();
     }
 
     /**

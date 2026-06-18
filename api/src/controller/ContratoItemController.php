@@ -19,6 +19,14 @@ use src\model\ContratoItem;
 class ContratoItemController {
 
     /**
+     * Retorna para retornar a lista dos Items dos Contratos
+     * @return void
+     */
+    public function index() {
+        echo json_encode(ContratoItem::all());
+    }
+
+    /**
      * Rota para incluir um novo ContratoItem
      * @return void
      */
