@@ -2,3 +2,6 @@
 
 /api/vendor/
 /api/.phpunit.cache
+
+/frontend/.vscode/
+/frontend/node_modules/
