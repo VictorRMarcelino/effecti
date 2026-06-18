@@ -1,5 +1,6 @@
 <?php
 
+use src\core\Requisicao;
 use src\core\Router;
 
 require_once('../vendor/autoload.php');
@@ -20,3 +21,4 @@ $dotenv = Dotenv\Dotenv::createImmutable(dirname(dirname(__DIR__)));
 $dotenv->load();
 
 Router::getInstance()->run();
+Requisicao::getInstance()->response();

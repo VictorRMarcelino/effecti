@@ -23,7 +23,7 @@ class ContratoController {
      * @return void
      */
     public function index() {
-        echo json_encode(Contrato::all());
+        Requisicao::getInstance()->setRetorno(Contrato::all());
     }
 
     /**
@@ -47,7 +47,7 @@ class ContratoController {
             throw new RegistroNaoEncontradoException('Contrato');
         }
 
-        echo json_encode($contrato);
+        Requisicao::getInstance()->setRetorno([$contrato]);
     }
 
     /**

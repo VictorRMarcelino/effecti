@@ -5,7 +5,7 @@ namespace src\core;
 class Requisicao {
 
     private $dados;
-    private $code;
+    private $code = 200;
     private $retorno;
 
     /** @inheritDoc */

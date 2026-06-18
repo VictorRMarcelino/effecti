@@ -23,7 +23,7 @@ class ContratoItemController {
      * @return void
      */
     public function index() {
-        echo json_encode(ContratoItem::all());
+        Requisicao::getInstance()->setRetorno(ContratoItem::all());
     }
 
     /**
@@ -48,6 +48,7 @@ class ContratoItemController {
         }
 
         echo json_encode($contratoItem);
+        Requisicao::getInstance()->setRetorno([$contratoItem]);
     }
 
     /**

@@ -23,7 +23,7 @@ class ServicoController {
      * @return void
      */
     public function index() {
-        echo json_encode(Servico::all());
+        Requisicao::getInstance()->setRetorno(Servico::all());
     }
 
     /**
@@ -47,7 +47,7 @@ class ServicoController {
             throw new RegistroNaoEncontradoException('Serviço');
         }
 
-        echo json_encode($servico);
+        Requisicao::getInstance()->setRetorno([$servico]);
     }
 
     /**

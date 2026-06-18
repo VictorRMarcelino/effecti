@@ -11,7 +11,7 @@ const ClienteService = {
     index: async function(): Promise<Cliente[]> {
         try {
             let response = await api.get('cliente/');
-            let watchList: Cliente[] = response.data;
+            let watchList: Cliente[] = response.data['retorno'];
             return watchList;
         } catch(err) {
             return [];

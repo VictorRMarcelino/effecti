@@ -23,7 +23,7 @@ class ClienteController {
      * @return void
      */
     public function index() {
-        echo json_encode(Cliente::all());
+        Requisicao::getInstance()->setRetorno(Cliente::all());
     }
 
     /**
@@ -47,7 +47,7 @@ class ClienteController {
             throw new RegistroNaoEncontradoException('Cliente');
         }
 
-        echo json_encode($cliente);
+        Requisicao::getInstance()->setRetorno([$cliente]);
     }
 
     /**
