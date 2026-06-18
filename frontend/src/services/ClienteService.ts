@@ -1,5 +1,6 @@
 import type { Cliente } from "@/interfaces/Cliente";
 import api from "./api";
+import Message from "./Message";
 
 const ClienteService = {
 
@@ -25,6 +26,7 @@ const ClienteService = {
     store: async function(cliente: Cliente): Promise<boolean> {
         try {
             await api.post('cliente/store', cliente);
+            Message.sucesso('Usuário incluído com sucesso!');
             return true;
         } catch(err) {
             return false;
@@ -39,6 +41,7 @@ const ClienteService = {
     update: async function(cliente: Cliente): Promise<boolean> {
         try {
             await api.put('cliente/update', cliente);
+            Message.sucesso('Usuário alterado com sucesso!');
             return true;
         } catch(err) {
             return false;
@@ -53,6 +56,7 @@ const ClienteService = {
     destroy: async function(id: string): Promise<boolean> {
         try {
             await api.delete('cliente/destroy', {data: {id: id}});
+            Message.sucesso('Usuário excluído com sucesso!');
             return true;
         } catch(err) {
             return false;
