@@ -77,13 +77,20 @@ abstract class Model {
 
     /**
      * Retorna todos os registros de uma tabela
+     * @param array $condicoes
      * @return array
      */
-    public function getAll() {
-        $query = sprintf('SELECT * FROM %s', $this->table);
+    public function getAll(array $condicoes = []) {
+        $query = sprintf('SELECT * FROM %s WHERE 1 = 1', $this->table);
+        $valoresCondicoes = array_values($condicoes);
+        
+        foreach ($condicoes as $coluna => $valor) {
+            $query .= " AND $coluna = ?";
+        }
+        
         $statement = Connection::getInstance()->prepare($query);
         $statement->setFetchMode(PDO::FETCH_CLASS, get_class($this));
-        $statement->execute(); 
+        $statement->execute($valoresCondicoes); 
         return $statement->fetchAll();
     }
 

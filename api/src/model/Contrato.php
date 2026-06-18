@@ -101,15 +101,32 @@ class Contrato extends Model implements JsonSerializable{
         $this->situacao = $situacao;
     }
 
+    /**
+     * Retorna o valor total do contrato
+     * @return int
+     */
+    public function getValorTotal() {
+        $itensContrato = ContratoItem::all(['contrato_id' => $this->id]);
+        $valor = 0;
+
+        foreach ($itensContrato as $itemContrato) {
+            $valorItemContrato = $itemContrato->getValorFinal();
+            $valor += $valorItemContrato;
+        }
+
+        return $valor;
+    }
+
     /** @inheritDoc */
     public function jsonSerialize(): mixed
     {
         return [
             'id' => $this->id,
-            'Cliente' => $this->cliente_id,
-            'Data de Início' => $this->data_inicio,
-            'Data de Término' => $this->data_termino,
-            'Situação' => $this->situacao,
+            'cliente_id' => $this->cliente_id,
+            'data_inicio' => $this->data_inicio,
+            'data_termino' => $this->data_termino,
+            'situacao' => $this->situacao,
+            'valorTotal' => $this->getValorTotal(),
         ];
     }
 }
