@@ -142,8 +142,8 @@ class ContratoItem extends Model implements JsonSerializable {
     public function getValorFinal() {
         $valor = ($this->quantidade * $this->valor_unitario);
 
-        if ($this->qtd_itens_desconto >= $this->quantidade) {
-            $valor -= ($valor * $this->percentual_desconto);
+        if ($this->quantidade >= $this->qtd_itens_desconto) {
+            $valor -= (($valor * $this->percentual_desconto) / 100);
         }
 
         return $valor;
