@@ -20,6 +20,7 @@ class Contrato extends Model implements JsonSerializable{
     private $data_inicio;
     private $data_termino;
     private $situacao;
+    private $itens = [];
 
     /**
      * Get the value of id
@@ -102,11 +103,36 @@ class Contrato extends Model implements JsonSerializable{
     }
 
     /**
+     * Retorna os itens do contrato
+     * @return array
+     */
+    public function getItens() {
+        if (count($this->itens) == 0) {
+            $this->itens = ContratoItem::all(['contrato_id' => $this->id]);
+        }
+
+        return $this->itens;
+    }
+
+    /**
+     * Define os itens do contrato
+     * @param array $itens
+     */
+    public function setItens(array $itens) {
+        $this->itens = $itens;
+    }
+
+    public function addItem(ContratoItem $item) {
+        $this->itens[] = $item;
+    }
+
+    /**
      * Retorna o valor total do contrato
      * @return int
      */
     public function getValorTotal() {
-        $itensContrato = ContratoItem::all(['contrato_id' => $this->id]);
+        $itensContrato = $this->getItens();
+
         $valor = 0;
 
         foreach ($itensContrato as $itemContrato) {
@@ -126,6 +152,7 @@ class Contrato extends Model implements JsonSerializable{
             'data_inicio' => $this->data_inicio,
             'data_termino' => $this->data_termino,
             'situacao' => $this->situacao,
+            'itens' => $this->getItens(),
             'valorTotal' => $this->getValorTotal(),
         ];
     }
