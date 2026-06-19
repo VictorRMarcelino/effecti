@@ -7,8 +7,8 @@ use PDOException;
 
 /**
  * Connection
- * @package api
- * @subpackage database
+ * @package src
+ * @subpackage core
  * @author Victor Ramos <httpsvictorramos@gmail.com>
  * @since 16/06/2026
  */

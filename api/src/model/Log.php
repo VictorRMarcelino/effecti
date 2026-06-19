@@ -3,7 +3,7 @@
 namespace src\model;
 
 /**
- * Cliente
+ * Log
  * @package src
  * @subpackage model
  * @author Victor Ramos <httpsvictorramos@gmail.com>

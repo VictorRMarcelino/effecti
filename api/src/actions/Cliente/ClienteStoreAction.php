@@ -2,7 +2,6 @@
 
 namespace src\actions\cliente;
 
-use Exception;
 use src\core\Connection;
 use src\core\Requisicao;
 use src\enum\cliente\ClienteSituacaoEnum;
@@ -12,6 +11,13 @@ use src\interfaces\ActionInterface;
 use src\model\Cliente;
 use Ulid\Ulid;
 
+/**
+ * Cliente Store Action
+ * @package src
+ * @subpackage actions
+ * @author Victor Ramos <httpsvictorramos@gmail.com>
+ * @since 16/06/2026
+ */
 class ClienteStoreAction implements ActionInterface{
 
     /** @inheritDoc */

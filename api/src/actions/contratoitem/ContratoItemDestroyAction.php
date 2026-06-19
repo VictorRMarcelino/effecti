@@ -7,6 +7,13 @@ use src\exception\RegistroNaoEncontradoException;
 use src\interfaces\ActionInterface;
 use src\model\ContratoItem;
 
+/**
+ * Contrato Item Destroy Action
+ * @package src
+ * @subpackage actions
+ * @author Victor Ramos <httpsvictorramos@gmail.com>
+ * @since 16/06/2026
+ */
 class ContratoItemDestroyAction implements ActionInterface{
 
     /** @inheritDoc */

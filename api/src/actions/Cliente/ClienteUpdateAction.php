@@ -2,7 +2,6 @@
 
 namespace src\actions\cliente;
 
-use Exception;
 use src\core\Connection;
 use src\core\Requisicao;
 use src\exception\CpfCnpjCadastradoException;
@@ -11,6 +10,13 @@ use src\exception\RegistroNaoEncontradoException;
 use src\interfaces\ActionInterface;
 use src\model\Cliente;
 
+/**
+ * Cliente Update Action
+ * @package src
+ * @subpackage actions
+ * @author Victor Ramos <httpsvictorramos@gmail.com>
+ * @since 16/06/2026
+ */
 class ClienteUpdateAction implements ActionInterface{
 
     /** @inheritDoc */

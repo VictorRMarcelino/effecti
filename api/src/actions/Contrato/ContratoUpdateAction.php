@@ -2,7 +2,6 @@
 
 namespace src\actions\Contrato;
 
-use Exception;
 use src\core\Requisicao;
 use src\enum\contrato\ContratoSituacaoEnum;
 use src\exception\ContratoCanceladoException;
@@ -10,6 +9,13 @@ use src\exception\RegistroNaoEncontradoException;
 use src\interfaces\ActionInterface;
 use src\model\Contrato;
 
+/**
+ * Contrato Update Action
+ * @package src
+ * @subpackage actions
+ * @author Victor Ramos <httpsvictorramos@gmail.com>
+ * @since 16/06/2026
+ */
 class ContratoUpdateAction implements ActionInterface{
 
     /** @inheritDoc */
