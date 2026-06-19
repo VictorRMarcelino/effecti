@@ -74,7 +74,7 @@ class Cliente extends Model implements JsonSerializable{
      * Get the value of cpf_cnpj
      * @return string
      */ 
-    public function getCpf_cnpj() {
+    public function getCpfCnpj() {
         return $this->cpf_cnpj;
     }
 

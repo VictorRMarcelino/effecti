@@ -3,7 +3,10 @@
 namespace src\actions\cliente;
 
 use Exception;
+use src\core\Connection;
 use src\core\Requisicao;
+use src\exception\CpfCnpjCadastradoException;
+use src\exception\EmailInvalidoException;
 use src\exception\RegistroNaoEncontradoException;
 use src\interfaces\ActionInterface;
 use src\model\Cliente;
@@ -20,7 +23,12 @@ class ClienteUpdateAction implements ActionInterface{
      * @return void
      */
     private function atualizaCliente() {
-        $alteracoes = Requisicao::getInstance()->getDado(); 
+        $alteracoes = Requisicao::getInstance()->getDado();
+
+        if (isset($alteracoes['email'])) {
+            $this->validaFormatoEmail($alteracoes['email']);
+        }
+
         $id = Requisicao::getInstance()->getDado('id', '');
         $cliente = new Cliente();
         $cliente->setId($id);
@@ -29,6 +37,37 @@ class ClienteUpdateAction implements ActionInterface{
             throw new RegistroNaoEncontradoException('Cliente');
         }
 
+        if (isset($alteracoes['cpf_cnpj']) && $cliente->getCpfCnpj() != $alteracoes['cpf_cnpj']) {
+            $this->validaCpfCnpjCadastrado($alteracoes['cpf_cnpj']);
+        }
+
         $cliente->update($alteracoes);
+    }
+
+    /**
+     * Verifica se o CPF/CNPJ informado já foi cadastrado
+     * @param string $cpfcnpj
+     * @throws CpfCnpjCadastradoException
+     * @return void
+     */
+    private function validaCpfCnpjCadastrado(string $cpfcnpj) {
+        $query = 'SELECT count(1) FROM clientes WHERE cpf_cnpj = ?';
+        $statement = Connection::getInstance()->prepare($query);
+        $statement->execute([$cpfcnpj]);
+        
+        if ($statement->fetchColumn() == 1) {
+            throw new CpfCnpjCadastradoException(); 
+        }
+    }
+
+    /**
+     * Verifica se o formato do e-mail é válido
+     * @param string $email
+     * @throws EmailInvalidoException
+     */
+    private function validaFormatoEmail(string $email) {
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            throw new EmailInvalidoException();
+        }
     }
 }
