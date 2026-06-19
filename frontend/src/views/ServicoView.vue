@@ -9,14 +9,14 @@ import ServicoService from '@/services/ServicoService';
 import { onMounted, reactive, ref } from 'vue';
 
 const inicializarServico = (): Servico => ({
-  id: '',
+  id: undefined,
   nome: '',
   valor_base_mensal: '0.00'
 });
 
 /** Limpa a variável do Servico */
 function limpaServico() {
-    servico.id = '';
+    servico.id = undefined;
     servico.nome = '';
     servico.valor_base_mensal = '0.00';
 }
@@ -38,9 +38,10 @@ async function storeServico() {
 
 /** Carrega os dados para alterar o servico */
 function alterarServico(servicoAlteracao: Servico) {
+    debugger
     servico.id = servicoAlteracao.id;
     servico.nome = servicoAlteracao.nome;
-    servico.valor_base_mensal = servicoAlteracao.valor_base_mensal.replace(',', '.');
+    servico.valor_base_mensal = servicoAlteracao.valor_base_mensal.replace('.', '').replace(',', '.');
 }
 
 /** Chama o processamento para alteração de um servico */
@@ -54,7 +55,7 @@ async function updateServico() {
 }
 
 /** Chama o processamento para remoção de um servico */
-async function destroyServico(id: string) {
+async function destroyServico(id: number) {
     let sucesso = await ServicoService.destroy(id);
 
     if (sucesso) {
@@ -83,11 +84,11 @@ const servico = reactive<Servico>(inicializarServico());
                     <input type="text" name="nome" id="nome" v-model="servico.nome">
                 </div>
                 <div class="flex gap-4">
-                    <label for="">E-Mail</label>
+                    <label for="">Valor Base Mensal</label>
                     <input type="number" name="valor_base_mensal" id="valor_base_mensal" v-model="servico.valor_base_mensal" step="0.01">
                 </div>
                 <div class="flex justify-center items-center">
-                    <div v-if="servico.id == ''">
+                    <div v-if="servico.id == null">
                         <PrimaryButton @click="storeServico">Incluir</PrimaryButton>
                     </div>
                     <div v-else class="flex flex-row gap-4">
@@ -111,7 +112,7 @@ const servico = reactive<Servico>(inicializarServico());
                             <td class="px-6 py-4 text-center">{{ servico.nome }}</td>
                             <td class="px-6 py-4 text-center">{{ servico.valor_base_mensal }}</td>
                             <td class="px-6 py-4 text-center"><SecondaryButton @click="alterarServico(servico)">Alterar</SecondaryButton></td>
-                            <td class="px-6 py-4 text-center"><DangerButton @click="destroyServico(servico.id)">Excluir</DangerButton></td>
+                            <td class="px-6 py-4 text-center"><DangerButton @click="destroyServico(servico.id ?? 0)">Excluir</DangerButton></td>
                         </tr>
                     </tbody>
                 </table>

@@ -53,7 +53,7 @@ const ServicoService = {
      * @param id
      * @returns boolean
      */
-    destroy: async function(id: string): Promise<boolean> {
+    destroy: async function(id: number): Promise<boolean> {
         try {
             await api.delete('servico/destroy', {data: {id: id}});
             Message.sucesso('Serviço excluído com sucesso!');

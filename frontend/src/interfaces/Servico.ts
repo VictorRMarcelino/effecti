@@ -1,5 +1,5 @@
 export interface Servico {
-    id: string
-    nome: string,
-    valor_base_mensal: string
+    id?: number;
+    nome: string;
+    valor_base_mensal: string;
 }
