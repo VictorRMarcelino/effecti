@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "e0c388c1-d46d-4a99-9549-35248556e451",
-    "name": "Effecti",
+    "_postman_id": "51f40cc3-68cb-411c-9288-d7cc84883166",
+    "name": "Effecti Copy",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "44600162",
-    "_collection_link": "https://go.postman.co/collection/44600162-e0c388c1-d46d-4a99-9549-35248556e451?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/44600162-51f40cc3-68cb-411c-9288-d7cc84883166?source=collection_link"
   },
   "item": [
     {
@@ -129,7 +129,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8000/cliente/show?id=01KVBY82N81771C2KCF21R74GN",
+              "raw": "http://localhost:8000/cliente/",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -137,13 +137,7 @@
               "port": "8000",
               "path": [
                 "cliente",
-                "show"
-              ],
-              "query": [
-                {
-                  "key": "id",
-                  "value": "01KVBY82N81771C2KCF21R74GN"
-                }
+                ""
               ]
             }
           },
