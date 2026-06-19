@@ -7,5 +7,5 @@ CREATE TABLE contratos (
 );
 
 ALTER TABLE contratos ADD CONSTRAINT PK_contratos PRIMARY KEY (id);
-ALTER TABLE contratos ADD CONSTRAINT CK_contratos_situacao CHECK (situacao IN (0,1));
+ALTER TABLE contratos ADD CONSTRAINT CK_contratos_situacao CHECK (situacao IN (1,2));
 ALTER TABLE contratos ADD CONSTRAINT FK_contratos_clientes FOREIGN KEY(cliente_id) REFERENCES clientes(id);
