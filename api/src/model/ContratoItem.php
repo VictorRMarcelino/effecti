@@ -157,7 +157,7 @@ class ContratoItem extends Model implements JsonSerializable {
             'contrato_id' => $this->contrato_id,
             'servico_id' => $this->servico_id,
             'quantidade' => $this->quantidade,
-            'valor_unitario' => $this->valor_unitario,
+            'valor_unitario' => number_format($this->valor_unitario, 2, ',', '.'),
             'qtd_itens_desconto' => $this->qtd_itens_desconto,
             'percentual_desconto' => $this->percentual_desconto,
         ];

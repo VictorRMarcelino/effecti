@@ -23,7 +23,14 @@ class ContratoItemController {
      * @return void
      */
     public function index() {
-        Requisicao::getInstance()->setRetorno(ContratoItem::all());
+        $condicoes = [];
+        $contrato_id = Requisicao::getInstance()->getDado('contrato_id', '');
+
+        if ($contrato_id != '') {
+            $condicoes['contrato_id'] = $contrato_id; 
+        }
+
+        Requisicao::getInstance()->setRetorno(ContratoItem::all($condicoes));
     }
 
     /**

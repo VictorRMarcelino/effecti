@@ -6,7 +6,7 @@ import PrimaryButton from '@/components/PrimaryButton.vue';
 import SecondaryButton from '@/components/SecondaryButton.vue';
 import type { Cliente } from '@/interfaces/Cliente';
 import ClienteService from '@/services/ClienteService';
-import { onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref } from 'vue';
 
 const inicializarCliente = (): Cliente => ({
   id: '',
@@ -71,6 +71,7 @@ onMounted(async () => {
     indexCliente();
 })
 
+const update = computed(() => cliente.id !== '');
 const clientes = ref<Cliente[]>([]);
 const cliente = reactive<Cliente>(inicializarCliente());
 </script>
@@ -81,18 +82,19 @@ const cliente = reactive<Cliente>(inicializarCliente());
         <div class="w-full h-full flex flex-row justify-center items-center gap-12">
             <div class="border rounded border-default flex flex-col gap-12 p-4">
                 <div class="flex justify-center items-center">
-                    <h2>Incluir Cliente</h2>
+                    <h2 v-if="!update">Incluir Cliente</h2>
+                    <h2 v-else>Alterar Cliente</h2>
                 </div>
                 <div class="flex gap-4">
-                    <label for="">Nome</label>
+                    <label for="nome">Nome</label>
                     <input type="text" name="nome" id="nome" v-model="cliente.nome">
                 </div>
                 <div class="flex gap-4">
-                    <label for="">E-Mail</label>
+                    <label for="email">E-Mail</label>
                     <input type="email" name="email" id="email" v-model="cliente.email">
                 </div>
                 <div class="flex gap-4">
-                    <label for="">CPF/CNPJ</label>
+                    <label for="cpf_cnpj">CPF/CNPJ</label>
                     <input type="text" name="cpf_cnpj" id="cpf_cnpj" v-model="cliente.cpf_cnpj">
                 </div>
                 <div class="flex gap-4">
@@ -103,7 +105,7 @@ const cliente = reactive<Cliente>(inicializarCliente());
                     </select>
                 </div>
                 <div class="flex justify-center items-center">
-                    <div v-if="cliente.id == ''">
+                    <div v-if="!update">
                         <PrimaryButton @click="storeCliente">Incluir</PrimaryButton>
                     </div>
                     <div v-else class="flex flex-row gap-4">

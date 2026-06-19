@@ -2,6 +2,7 @@
 
 namespace src\model;
 
+use DateTime;
 use JsonSerializable;
 
 /**
@@ -14,6 +15,12 @@ use JsonSerializable;
 class Contrato extends Model implements JsonSerializable{
 
     protected string $table = 'contratos';
+    protected array $camposIgnorados = [
+        'data_inicio_formatada',
+        'data_termino_formatada',
+        'itens',
+        'valor_total'
+    ];
 
     private $id;
     private $cliente_id;
@@ -146,14 +153,28 @@ class Contrato extends Model implements JsonSerializable{
     /** @inheritDoc */
     public function jsonSerialize(): mixed
     {
+        $dataInicio = new DateTime($this->data_inicio);
+        $dataTermino = $this->data_termino;
+
+        if ($dataTermino != '') {
+            $dataTimeDataTermino = new DateTime($this->data_termino);
+            $dataTermino = $dataTimeDataTermino->format('Y-m-d\TH:i');
+            $dataTerminoFormatada = $dataTimeDataTermino->format('d/m/Y H:i');
+        } else {
+            $dataTermino = '00/00/0000 00:00';
+            $dataTerminoFormatada = '0000-00-00T00:00';
+        }
+
         return [
             'id' => $this->id,
             'cliente_id' => $this->cliente_id,
-            'data_inicio' => $this->data_inicio,
-            'data_termino' => $this->data_termino,
+            'data_inicio' => $dataInicio->format('Y-m-d\TH:i'),
+            'data_inicio_formatada' => $dataInicio->format('d/m/Y H:i'),
+            'data_termino' => $dataTermino,
+            'data_termino_formatada' => $dataTerminoFormatada,
             'situacao' => $this->situacao,
             'itens' => $this->getItens(),
-            'valorTotal' => $this->getValorTotal(),
+            'valor_total' => number_format($this->getValorTotal(), 2, ',', '.'),
         ];
     }
 }

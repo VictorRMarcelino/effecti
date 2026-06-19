@@ -6,7 +6,7 @@ import PrimaryButton from '@/components/PrimaryButton.vue';
 import SecondaryButton from '@/components/SecondaryButton.vue';
 import type { Servico } from '@/interfaces/Servico';
 import ServicoService from '@/services/ServicoService';
-import { onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref } from 'vue';
 
 const inicializarServico = (): Servico => ({
   id: undefined,
@@ -38,7 +38,6 @@ async function storeServico() {
 
 /** Carrega os dados para alterar o servico */
 function alterarServico(servicoAlteracao: Servico) {
-    debugger
     servico.id = servicoAlteracao.id;
     servico.nome = servicoAlteracao.nome;
     servico.valor_base_mensal = servicoAlteracao.valor_base_mensal.replace('.', '').replace(',', '.');
@@ -67,6 +66,7 @@ onMounted(async () => {
     indexServico();
 })
 
+const update = computed(() => servico.id !== undefined);
 const servicos = ref<Servico[]>([]);
 const servico = reactive<Servico>(inicializarServico());
 </script>
@@ -77,18 +77,19 @@ const servico = reactive<Servico>(inicializarServico());
         <div class="w-full h-full flex flex-row justify-center items-center gap-12">
             <div class="border rounded border-default flex flex-col gap-12 p-4">
                 <div class="flex justify-center items-center">
-                    <h2>Incluir Servico</h2>
+                    <h2 v-if="!update">Incluir Serviço</h2>
+                    <h2 v-else>Alterar Serviço</h2>
                 </div>
                 <div class="flex gap-4">
-                    <label for="">Nome</label>
+                    <label for="nome">Nome</label>
                     <input type="text" name="nome" id="nome" v-model="servico.nome">
                 </div>
                 <div class="flex gap-4">
-                    <label for="">Valor Base Mensal</label>
+                    <label for="valor_base_mensal">Valor Base Mensal</label>
                     <input type="number" name="valor_base_mensal" id="valor_base_mensal" v-model="servico.valor_base_mensal" step="0.01">
                 </div>
                 <div class="flex justify-center items-center">
-                    <div v-if="servico.id == null">
+                    <div v-if="!update">
                         <PrimaryButton @click="storeServico">Incluir</PrimaryButton>
                     </div>
                     <div v-else class="flex flex-row gap-4">

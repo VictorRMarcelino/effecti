@@ -19,6 +19,12 @@ abstract class Model {
 
     protected string $key = 'id';
 
+    /**
+     * Informa quais campos devem ser ignorados ao alterar um registro
+     * @var array
+     */
+    protected array $camposIgnorados = [];
+
     /** @inheritDoc*/
     public static function __callStatic($method, $args) {
         $model = new static();
@@ -119,7 +125,7 @@ abstract class Model {
         $alteracoes = '';
 
         foreach ($alteracao as $coluna => $valor) {
-            if ($coluna == $this->key) {
+            if ($coluna == $this->key || in_array($coluna, $this->camposIgnorados)) {
                 continue;
             }
 
