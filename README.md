@@ -77,6 +77,7 @@ Devido a rotina de trabalho e estudo, o objetivo deste projeto passou a ser a en
 * Implementar sistema de retry para o caso de as requisições falharem, mas terem outras tentativas de serem realizadas.
 * Histórico das alterações realizadas nos registros da tabela de contratos.
 * Adicionar sistema de paginação e filtros nas consultas.
+* Implementar a consulta de Log´s gerados.
 
 ---
 
