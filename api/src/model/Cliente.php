@@ -110,6 +110,7 @@ class Cliente extends Model implements JsonSerializable{
             'nome' => $this->nome,
             'email' => $this->email,
             'cpf_cnpj' => $this->cpf_cnpj,
+            'situacao' => $this->situacao
         ];
     }
 }

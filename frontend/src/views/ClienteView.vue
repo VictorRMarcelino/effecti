@@ -12,7 +12,8 @@ const inicializarCliente = (): Cliente => ({
   id: '',
   nome: '',
   email: '',
-  cpf_cnpj: ''
+  cpf_cnpj: '',
+  situacao: 0,
 });
 
 /** Limpa a variável do Cliente */
@@ -44,6 +45,7 @@ function alterarCliente(clienteAlteracao: Cliente) {
     cliente.nome = clienteAlteracao.nome;
     cliente.email = clienteAlteracao.email;
     cliente.cpf_cnpj = clienteAlteracao.cpf_cnpj;
+    cliente.situacao = clienteAlteracao.situacao;
 }
 
 /** Chama o processamento para alteração de um cliente */
@@ -93,6 +95,13 @@ const cliente = reactive<Cliente>(inicializarCliente());
                     <label for="">CPF/CNPJ</label>
                     <input type="text" name="cpf_cnpj" id="cpf_cnpj" v-model="cliente.cpf_cnpj">
                 </div>
+                <div class="flex gap-4">
+                    <label for="">Situação</label>
+                    <select v-model="cliente.situacao" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body">
+                        <option value="0">Inativo</option>
+                        <option value="1">Ativo</option>
+                    </select>
+                </div>
                 <div class="flex justify-center items-center">
                     <div v-if="cliente.id == ''">
                         <PrimaryButton @click="storeCliente">Incluir</PrimaryButton>
@@ -110,6 +119,7 @@ const cliente = reactive<Cliente>(inicializarCliente());
                             <th scope="col" class="px-6 py-3 font-medium text-center">Nome</th>
                             <th scope="col" class="px-6 py-3 font-medium text-center">E-Mail</th>
                             <th scope="col" class="px-6 py-3 font-medium text-center">CPF/CNPJ</th>
+                            <th scope="col" class="px-6 py-3 font-medium text-center">Situação</th>
                             <th scope="col" class="px-6 py-3 font-medium text-center">Atualizar</th>
                             <th scope="col" class="px-6 py-3 font-medium text-center">Excluir</th>
                         </tr>
@@ -119,8 +129,10 @@ const cliente = reactive<Cliente>(inicializarCliente());
                             <td class="px-6 py-4 text-center">{{ cliente.nome }}</td>
                             <td class="px-6 py-4 text-center">{{ cliente.email }}</td>
                             <td class="px-6 py-4 text-center">{{ cliente.cpf_cnpj }}</td>
+                            <td class="px-6 py-4 text-center" v-if="cliente.situacao == 1">Ativo</td>
+                            <td class="px-6 py-4 text-center" v-else>Inativo</td>
                             <td class="px-6 py-4 text-center"><SecondaryButton @click="alterarCliente(cliente)">Alterar</SecondaryButton></td>
-                            <td class="px-6 py-4 text-center"><DangerButton @click="destroyCliente(cliente.id)">Excluir</DangerButton></td>
+                            <td class="px-6 py-4 text-center"><DangerButton @click="destroyCliente(cliente.id ?? '')">Excluir</DangerButton></td>
                         </tr>
                     </tbody>
                 </table>

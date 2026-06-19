@@ -3,4 +3,5 @@ export interface Cliente {
     nome: string;
     email: string;
     cpf_cnpj: string;
+    situacao: number;
 }
