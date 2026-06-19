@@ -4,6 +4,8 @@ namespace src\actions\Contrato;
 
 use Exception;
 use src\core\Requisicao;
+use src\enum\contrato\ContratoSituacaoEnum;
+use src\exception\ContratoCanceladoException;
 use src\exception\RegistroNaoEncontradoException;
 use src\interfaces\ActionInterface;
 use src\model\Contrato;
@@ -27,6 +29,12 @@ class ContratoUpdateAction implements ActionInterface{
         
         if (!$contrato->refresh()) {
             throw new RegistroNaoEncontradoException('Contrato');
+        }
+
+        $isCancelado = $contrato->getSituacao() == ContratoSituacaoEnum::SITUACAO_CANCELADO->value;
+
+        if ($isCancelado) {
+            throw new ContratoCanceladoException();
         }
 
         $contrato->update($alteracoes);
