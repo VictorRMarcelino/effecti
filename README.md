@@ -21,6 +21,8 @@
 
 ## Como rodar o projeto:
 
+* git clone https://github.com/VictorRMarcelino/effecti.git
+
 > Antes de rodar o projeto, siga os passos abaixo:
 
 * Na raiz do projeto, crie um arquivo .env e copie os dados do arquivo .env.example
