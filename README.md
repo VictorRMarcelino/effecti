@@ -62,7 +62,7 @@ npm run dev
 * Adicionado a biblioteca vlucas/phpdotenv para carregamento da variável global $_ENV com os dados fornecidos no arquivo .env.
 
 ### Frontend
-* Desenvolvido a tela para exibição, inclusão, alteração e remoção dos clientes.
+* Desenvolvido a tela para exibição, inclusão, alteração e remoção dos clientes, serviços, contratos e itens dos contratos.
 * Adicionado sistema para exibição de mensagens ao usuário.
 
 ---
@@ -311,6 +311,18 @@ Para facilitar a validação e o teste das rotas da API, foi disponibilizada uma
 
 ## 💻 Rotas do Frontend
 
+### 📜 Home
+* **URL:** `/`
+* **Descrição:** Carrega a tela de consulta de contratos.
+
 ### 👥 Clientes
 * **URL:** `/clientes`
 * **Descrição:** Carrega a tela de consulta de clientes. Nesta interface, é possível visualizar todos os clientes cadastrados, além de acessar as ações de criação, exclusão e edição.
+
+### 🛠️ Serviços
+* **URL:** `/servicos`
+* **Descrição:** Carrega a tela de consulta de serviços. Nesta interface, é possível visualizar todos os serviços cadastrados, além de acessar as ações de criação, exclusão e edição.
+
+### 📜 Contratos
+* **URL:** `/contratos`
+* **Descrição:** Carrega a tela de consulta de contratos. Nesta interface, é possível visualizar todos os clientes contratos, além de acessar as ações de criação, exclusão e edição.
